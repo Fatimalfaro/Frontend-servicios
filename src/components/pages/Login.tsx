@@ -31,7 +31,7 @@ const Login = () => {
         color: "#f4f4f5",
         confirmButtonColor: "#3b82f6",
       });
-      if (usuario?.rol === "Admin") {
+      if (usuario?.rol === "admin") {
         navegacion("/administrador");
       } else {
         navegacion("/");
