@@ -88,6 +88,7 @@ const FormularioServicio = ({ titulo }: FormularioServicioProps) => {
         color: "#f4f4f5",
         confirmButtonColor: "#3b82f6",
       });
+      navegacion("/administrador");
       if (e) {
         (e.target as HTMLFormElement).reset();
         resetField("imagen");
