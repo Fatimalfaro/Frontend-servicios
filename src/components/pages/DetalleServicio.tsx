@@ -15,6 +15,7 @@ const DetalleServicio = () => {
       useEffect(() => {
         const obtenerServicio = async () => {
             if (!id) return;
+            console.log("ID RECIBIDO EN DETALLE:", id);
 
             try {
                 setCargando(true);

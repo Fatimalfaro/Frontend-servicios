@@ -54,7 +54,7 @@ const CardServicio = ({ servicio }: CardServicioProps) => {
       setLoading(false);
     }
   };
-
+  console.log("ID DEL SERVICIO:", servicio._id);
   return (
     <article className="group bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800 hover:border-blue-500/50 transition-all duration-300 shadow-lg hover:shadow-blue-500/10 flex flex-col h-full">
       {/* Contenedor de Imagen */}
