@@ -52,7 +52,7 @@ export const listarServiciosApi = async (params: ListarServiciosParams = {},): P
       query.set("termino", params.termino);
     }
 
-    const respuesta = await fetch(`${urlServicios}?${query.toString()}`);
+    const respuesta = await fetch(`${urlServicios}?${query.toString()}`, {cache: "no-store"});
     return respuesta;
   } catch (error) {
     console.error(error);

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import ItemTabla from "../services/ItemTabla";
 import { LuCirclePlus } from "react-icons/lu";
 // import { useAppContext } from "../../context/AppContext";
@@ -13,10 +13,11 @@ const Administrador = () => {
   const [cantidadServicios, setCantidadServicios] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const limitePorPagina = 5; //✅ desde aqui decido cuantos elementos voy a mostrar en la tabla
+  const location = useLocation();
 
   useEffect(() => {
     cargarServicios(paginaActual);
-  }, [paginaActual]);
+  }, [paginaActual, location.key]);
 
   const cargarServicios = async (pagina = 1) => {
     setIsLoading(true);
