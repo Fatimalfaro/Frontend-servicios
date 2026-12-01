@@ -76,75 +76,45 @@ const FormularioServicio = ({ titulo }: FormularioServicioProps) => {
     }
   };
 
-  const onSubmit: SubmitHandler<ServicioFormData> = async (data) => {
-    if (titulo.includes("Crear")) {
-      try {
-        // Esperamos a que el backend termine de crear el servicio
-        const respuesta = await crearServicioApi(data);
-
-        if (respuesta.ok) {
-          await Swal.fire({
-            title: "Servicio creado",
-            text: `El servicio '${data.nombreServicio}' fue creado correctamente`,
-            icon: "success",
-            background: "#18181b",
-            color: "#f4f4f5",
-            confirmButtonColor: "#3b82f6",
-          });
-
-          navegacion("/administrador");
-        } else {
-          Swal.fire({
-            title: "Ocurrió un error",
-            text: "No se pudo crear el servicio.",
-            icon: "error",
-            background: "#18181b",
-            color: "#f4f4f5",
-            confirmButtonColor: "#3b82f6",
-          });
-        }
-      } catch (error) {
-        console.error("Error al crear el servicio:", error);
-
-        Swal.fire({
-          title: "Ocurrió un error",
-          text: "No se pudo crear el servicio. Intentá nuevamente.",
-          icon: "error",
-          background: "#18181b",
-          color: "#f4f4f5",
-          confirmButtonColor: "#3b82f6",
-        });
+  const onSubmit: SubmitHandler<ServicioFormData> = async (data, e) => {
+    if (titulo.includes("Crear") && crearServicioApi) {
+      crearServicioApi(data);
+      Swal.fire({
+        title: "Servicio creado",
+        text: `El servicio '${data.nombreServicio}' fue creado correctamente`,
+        icon: "success",
+        background: "#18181b",
+        color: "#f4f4f5",
+        confirmButtonColor: "#3b82f6",
+      });
+      if (e) {
+        (e.target as HTMLFormElement).reset();
+        resetField("imagen");
+        setPreview("");
+        setImagenActual("");
       }
     } else if (id) {
-      try {
-        const respuesta = await editarServicioApi(id, data);
-
-        if (respuesta.ok) {
-          await Swal.fire({
-            title: "Servicio editado",
-            text: `El servicio '${data.nombreServicio}' fue editado correctamente`,
-            icon: "success",
-            background: "#18181b",
-            color: "#f4f4f5",
-            confirmButtonColor: "#3b82f6",
-          });
-
-          navegacion("/administrador");
-        } else {
-          throw new Error("No se pudo editar el servicio");
-        }
-      } catch (error) {
-        console.error("Error al editar el servicio:", error);
-
+      const respuesta = await editarServicioApi(id, data);
+      if (respuesta.ok) {
         Swal.fire({
-          title: "Ocurrió un error",
-          text: "El servicio no pudo ser editado.",
-          icon: "error",
+          title: "Servicio editado",
+          text: `El servicio '${data.nombreServicio}' fue editado correctamente`,
+          icon: "success",
           background: "#18181b",
           color: "#f4f4f5",
           confirmButtonColor: "#3b82f6",
         });
+        navegacion("/administrador");
       }
+    } else {
+      Swal.fire({
+        title: "Ocurrio un error",
+        text: `El servicio '${data.nombreServicio}' no pudo ser editado.`,
+        icon: "error",
+        background: "#18181b",
+        color: "#f4f4f5",
+        confirmButtonColor: "#3b82f6",
+      });
     }
   };
 
