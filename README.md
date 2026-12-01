@@ -5,9 +5,9 @@ consultar sus detalles, crear una cuenta, iniciar sesión, administrar un
 catálogo y realizar compras mediante un carrito integrado con Mercado
 Pago.
 
-**Demo:** https://servicios-de-programacion.netlify.app\
-**Backend:** https://backend-servicios-smzy.onrender.com\
-**Repositorio:** \[Agregar URL del repositorio\]
+**Demo:** https://mis-servicios-programacion.netlify.app\
+**Backend:** https://backend-servicios-adqp.onrender.com\
+**Repositorio:** \[https://github.com/Fatimalfaro/Frontend-servicios.git\]
 
 ## Tecnologías
 
@@ -29,7 +29,7 @@ Pago.
 ## Instalación y ejecución
 
 ``` bash
-git clone <URL_DEL_REPOSITORIO>
+git clone <https://github.com/Fatimalfaro/Frontend-servicios.git>
 cd frontend-servicios
 pnpm install
 ```
@@ -44,7 +44,7 @@ VITE_SERVICIO=http://localhost:3000/api
 prefijo `/api`. Para utilizar el backend publicado:
 
 ``` env
-VITE_SERVICIO=https://backend-servicios-smzy.onrender.com/api
+VITE_SERVICIO=https://backend-servicios-adqp.onrender.com/api
 ```
 
 Iniciar el servidor de desarrollo:
